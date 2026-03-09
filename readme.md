@@ -20,7 +20,7 @@ The core implements a focused subset of the RISC-V RV32I unprivileged ISA, cover
 
 ## 🏗️ Micro-Architecture Block Diagram
 
-![Block Diagram](./docs/architecture/pipeline_diagram.png)
+![Block Diagram](./docs/architecture/pipeline_datapath.png)
 
 ## 📊 Verification & Waveforms
 The core was rigorously verified using a comprehensive Assembly system-test designed to push the pipeline to its limits and validate all hazard handling mechanisms. The primary testbench executes a 3-phase algorithmic stress test:
@@ -55,4 +55,5 @@ The project includes a unified ModelSim execution script for immediate verificat
 This core is designed as a scalable foundation. Upcoming architectural expansions include:
 - [ ] **Full ISA Support:** Expanding the control unit and datapath to support the complete RV32I base integer instruction set.
 - [ ] **Advanced Verification:** Transitioning from directed Assembly tests to **UVM** (Universal Verification Methodology) with constrained random testing.
+
 - [ ] **Bus Interface:** Wrapping the memory interfaces with standard AXI4-Lite or Wishbone protocols for SoC integration.   
