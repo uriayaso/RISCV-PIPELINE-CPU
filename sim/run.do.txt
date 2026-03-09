@@ -1,0 +1,26 @@
+# ============================================================================
+# RISC-V CPU Simulation Script
+# ============================================================================
+
+# 1. Create and map the work library
+vlib work
+vmap work work
+
+# 2. Compile RTL (Design) files
+echo "Compiling RTL..."
+vlog ../rtl/*.v
+
+# 3. Compile Testbench
+echo "Compiling Testbench..."
+vlog -sv ../tb/tb_TOP.sv
+
+# 4. Start Simulation 
+echo "Starting Simulation..."
+vsim -voptargs=+acc work.tb_TOP
+
+# 5. Load Waveform Format
+echo "Loading Waveforms..."
+do top_wave.do
+
+# 6. Run the simulation
+run -all
